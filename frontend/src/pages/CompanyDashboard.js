@@ -52,7 +52,8 @@ const CompanyDashboard = () => {
   };
 
   const fetchApplications = async () => {
-    const response = await api.get('/dashboard/company-applications', { headers: { Authorization: auth.token } });
+    console.log("Authtoken",auth,auth?.token,localStorage.getItem('authToken'));
+    const response = await api.get('/dashboard/company-applications', { headers: { Authorization: auth?.token } });
     setApplications(response.data);
   };
 

@@ -16,6 +16,7 @@ const Login = () => {
       setAuth({ token: response.data.token, role: response.data.role });
       setAuthToken(response.data.token); 
       localStorage.setItem('authToken', response.data.token);
+      localStorage.setItem('role', response.data.role);
 
 
       navigate(response.data.role === 'company' ? '/company-dashboard' : '/applicant-dashboard');

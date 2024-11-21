@@ -1,27 +1,23 @@
-import React, { useEffect, useState } from "react";
-import { api, setAuthToken } from '../api';
+import React from "react";
+import { useNavigate } from "react-router-dom";
 
 const Home = () => {
-  const [jobs, setJobs] = useState([]);
+  const navigate = useNavigate();
 
-  useEffect(() => {
-    const fetchJobs = async () => {
-      const response = await api.get("/api/dashboard/applicant-applications");
-      setJobs(response.data);
-    };
-    fetchJobs();
-  }, []);
+  const handleLoginClick = () => {
+    navigate("/login");
+  };
+
+  const handleRegisterClick = () => {
+    navigate("/register");
+  };
 
   return (
-    <div>
-      <h2>Job Listings</h2>
-      {jobs.map((job) => (
-        <div key={job.id}>
-          <h3>{job.title}</h3>
-          <p>{job.description}</p>
-        </div>
-      ))}
-    </div>
+    <>
+      <div>Welcome</div>
+      <button onClick={handleLoginClick}>Login</button>
+      <button onClick={handleRegisterClick}>Register</button>
+    </>
   );
 };
 

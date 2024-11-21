@@ -126,7 +126,8 @@ const CompanyDashboard = () => {
       <ul>
         {applications.map(application => (
           <li key={application.id}>
-            <p>{application.status}</p>
+            {application.jobTitle} : {application.status} :{' '}
+            {application.appliedAt}  : applicant - {application.applicantId}
           </li>
         ))}
       </ul>

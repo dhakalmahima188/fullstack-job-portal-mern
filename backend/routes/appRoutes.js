@@ -62,6 +62,7 @@ router.post('/applyJob', authMiddleware, async (req, res) => {
       jobTitle: req.body.title,
       status: req.body.status,
       publishedBy: req.body.publishedBy
+      
     })
     console.log('Application created:', application)
     res.json(application)

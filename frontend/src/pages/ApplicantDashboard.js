@@ -96,8 +96,8 @@ const ApplicantDashboard = () => {
                           status: 'pending',
                           appliedAt: moment().format('MMMM Do YYYY, h:mm:ss a'),
                           publishedBy: job.companyId,
-                            applicantId: auth.user.id,
-                            
+                          
+
                         })
                       }}
                     >

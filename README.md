@@ -39,3 +39,4 @@ job-portal/
     │   └── api.js                # Axios API configuration
     ├── .env                      # Frontend environment variables
     └── package.json
+

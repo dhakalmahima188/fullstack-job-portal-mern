@@ -5,6 +5,7 @@ import Login from './pages/Login';
 import Dashboard from './pages/Dashboard';
 import CompanyDashboard from './pages/CompanyDashboard';
 import ProtectedRoute from './components/ProtectedRoute';
+import ApplicantDashboard from './pages/ApplicantDashboard';
 
 function App() {
   return (
@@ -14,7 +15,7 @@ function App() {
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
         <Route path="/company-dashboard" element={<CompanyDashboard />} />
-        <Route path="/applicant-dashboard" element={<Dashboard />} />
+        <Route path="/applicant-dashboard" element={<ApplicantDashboard />} />
         <Route
           path="/dashboard"
           element={

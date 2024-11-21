@@ -11,7 +11,7 @@ const ApplicantDashboard = () => {
   const [currentPage, setCurrentPage] = useState(1)
   const [totalPages, setTotalPages] = useState(1)
   const [applications, setApplications] = useState([])
-  const jobsPerPage = 5
+  const jobsPerPage = 20
 
   const fetchJobs = async (page = 1) => {
     const response = await api.get(
@@ -25,36 +25,88 @@ const ApplicantDashboard = () => {
     setCurrentPage(page)
   }
 
+  const getApplications = async () => {
+    const response = await api.get(`/applicants/appliedApplications`, {
+      headers: { Authorization: auth.token }
+    })
+    console.log("Response from Apllications",response, response.data)
+    setApplications(response.data)
+  }
+  const applyJob = async applicationObject => {
+    console.log('Applying Job', auth.token, applicationObject)
+    const response = await api.post(`/applicants/applyJob`, applicationObject, {
+      headers: { Authorization: auth.token }
+    })
+
+    if (response.status) {
+      getApplications()
+    }
+    // setApplications(response.data.applications)
+  }
+
   useEffect(() => {
     fetchJobs()
+    getApplications()
   }, [])
 
+  useEffect(() => {
+    console.log('Applications', applications)
+  }, [applications])
   const handlePageChange = page => {
     fetchJobs(page)
   }
+
+  const groupedJobs = jobs.reduce((acc, job) => {
+    if (!acc[job.companyId]) acc[job.companyId] = []
+    acc[job.companyId].push(job)
+    return acc
+  }, {})
 
   return (
     <div>
       <h2>Jobs available </h2>
 
-      <ul>
-        {jobs.map(job => (
-          <li key={job.id}>
-            <h3>{job.title}</h3>
-            <p>{job.description}</p>
-            <button
-              onClick={() => {
-                setApplications([
-                  ...applications,
-                  { id: job.id, title: job.title, status: 'Applied',appliedAt : moment().format('MMMM Do YYYY, h:mm:ss a') }
-                ])
+      <div
+        style={{
+          border: '1px solid #ccc',
+          padding: '1rem'
+        }}
+      >
+        {Object.entries(groupedJobs).map(([companyId, jobs]) => (
+          <div key={companyId}>
+            <h2>Company {companyId}:</h2>
+            <div
+              style={{
+                display: 'flex',
+                flexDirection: 'row',
+                gap: '1rem',
+                marginBottom: '1rem'
               }}
             >
-              Apply
-            </button>
-          </li>
+              {jobs &&
+                jobs.map(job => (
+                  <div key={job.id}>
+                    <h3>{job.title}</h3>
+
+                    <button
+                      onClick={() => {
+                        applyJob({
+                          id: job.id,
+                          title: job.title,
+                          status: 'pending',
+                          appliedAt: moment().format('MMMM Do YYYY, h:mm:ss a'),
+                          publishedBy: job.companyId
+                        })
+                      }}
+                    >
+                      Apply
+                    </button>
+                  </div>
+                ))}
+            </div>
+          </div>
         ))}
-      </ul>
+      </div>
 
       <div>
         <button
@@ -77,11 +129,15 @@ const ApplicantDashboard = () => {
 
       <h2>My Applications</h2>
       <ul>
-        {applications.map(application => (
-          <li key={application.id}>
-            <p>{application.title} : {application.status} : {application.appliedAt}</p>
-          </li>
-        ))}
+        {applications &&
+          applications.map(application => (
+            <li key={application.id}>
+              <p>
+                {application.jobTitle} : {application.status} :{' '}
+                {application.appliedAt} : company - {application.publishedBy}
+              </p>
+            </li>
+          ))}
       </ul>
     </div>
   )

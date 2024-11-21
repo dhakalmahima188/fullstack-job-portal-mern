@@ -1,6 +1,7 @@
 import React, { useEffect, useState, useContext } from 'react'
 import { api } from '../api'
 import { AuthContext } from '../context/AuthContext'
+import moment from 'moment'
 
 const ApplicantDashboard = () => {
   const [jobs, setJobs] = useState([])
@@ -45,7 +46,7 @@ const ApplicantDashboard = () => {
               onClick={() => {
                 setApplications([
                   ...applications,
-                  { id: job.id, title: job.title, status: 'Applied' }
+                  { id: job.id, title: job.title, status: 'Applied',appliedAt : moment().format('MMMM Do YYYY, h:mm:ss a') }
                 ])
               }}
             >
@@ -78,7 +79,7 @@ const ApplicantDashboard = () => {
       <ul>
         {applications.map(application => (
           <li key={application.id}>
-            <p>{application.status}</p>
+            <p>{application.title} : {application.status} : {application.appliedAt}</p>
           </li>
         ))}
       </ul>

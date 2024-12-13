@@ -6,7 +6,6 @@ const authMiddleware = require('../middleware/authMiddleware')
 
 const router = express.Router()
 
-// Route: Get all jobs with pagination
 router.get('/allJobs', authMiddleware, async (req, res) => {
   console.log('Inside All Jobs', req.user)
   const page = parseInt(req.query.page) || 1
@@ -29,7 +28,7 @@ router.get('/allJobs', authMiddleware, async (req, res) => {
   }
 })
 
-//getApplied Applications
+
 router.get('/appliedApplications', authMiddleware, async (req, res) => {
   console.log('Inside Applied Applications')
   if (req.user.role !== 'applicant') {

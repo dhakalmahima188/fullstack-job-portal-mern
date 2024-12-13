@@ -9,7 +9,6 @@ router.post('/register', async (req, res) => {
     const { name, email, password, role } = req.body;
     console.log("registered",name,email,password,role)
   
-    // Check if role is valid
     if (!['applicant', 'company'].includes(role)) {
       return res.status(400).json({ message: 'Invalid role selected' });
     }

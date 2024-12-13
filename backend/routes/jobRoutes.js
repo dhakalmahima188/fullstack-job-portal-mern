@@ -5,7 +5,6 @@ const Job = require("../models/Job");
 
 const router = express.Router();
 
-// Applicant: View own applications
 router.get("/applicant-applications", authMiddleware, async (req, res) => {
   console.log("inside applicant-applications");
   if (req.user.role !== "applicant") {
@@ -25,7 +24,6 @@ router.get("/applicant-applications", authMiddleware, async (req, res) => {
   }
 });
 
-// Company: View applications for jobs posted by the company
 router.get("/company-applications", authMiddleware, async (req, res) => {
   console.log("inside company-applications");
   if (req.user.role !== "company") {
@@ -43,7 +41,6 @@ router.get("/company-applications", authMiddleware, async (req, res) => {
   }
 });
 
-// Company: View jobs with pagination
 router.get("/company-jobs", authMiddleware, async (req, res) => {
   console.log("inside company-jobs");
   if (req.user.role !== "company") {
@@ -115,7 +112,6 @@ router.post("/status/:aid", authMiddleware, async (req, res) => {
   }
 });
 
-//change application status
 router.post("/:id", authMiddleware, async (req, res) => {
   if (req.user.role !== "company")
     return res.status(403).json({ message: "Forbidden" });
@@ -165,7 +161,6 @@ router.put("/:id", authMiddleware, async (req, res) => {
   }
 });
 
-// Route: Delete a job (Company only)
 router.delete("/:id", authMiddleware, async (req, res) => {
   if (req.user.role !== "company")
     return res.status(403).json({ message: "Forbidden" });
@@ -184,7 +179,6 @@ router.delete("/:id", authMiddleware, async (req, res) => {
   }
 });
 
-// Route: Get all jobs with pagination
 router.get("/", async (req, res) => {
   const page = parseInt(req.query.page) || 1;
   const limit = parseInt(req.query.limit) || 10;

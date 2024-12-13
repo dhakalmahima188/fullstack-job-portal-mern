@@ -32,7 +32,9 @@ router.get("/company-applications", authMiddleware, async (req, res) => {
   }
 
   try {
-    const applications = await Application.findAll({ where: { publishedBy: req.user.id } });
+    const applications = await Application.findAll({
+      where: { publishedBy: req.user.id },
+    });
     res.json(applications);
   } catch (error) {
     console.error("Error fetching applications:", error);
